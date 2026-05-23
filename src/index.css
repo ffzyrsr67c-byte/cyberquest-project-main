@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --cq-accent: #22d3ee;
+    --cq-accent-2: #a855f7;
+    --cq-glow: rgba(34, 211, 238, 0.35);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cyber-bg text-gray-100 font-sans antialiased;
+    background-image: radial-gradient(ellipse at top, rgba(59, 130, 246, 0.08), transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(168, 85, 247, 0.06), transparent 50%);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-cyber-cyan/30 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-cyber-bg;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-cyber-cyan/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-cyber-cyan/50;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-cyber-panel backdrop-blur-xl border border-cyber-border rounded-2xl shadow-glass;
+  }
+
+  .neon-text {
+    @apply text-transparent bg-clip-text;
+    background-image: linear-gradient(
+      90deg,
+      var(--cq-accent),
+      var(--cq-accent-2)
+    );
+  }
+
+  .cyber-grid-bg {
+    @apply bg-grid-cyber bg-grid;
+  }
+
+  .btn-glow {
+    @apply relative overflow-hidden transition-all duration-300;
+  }
+
+  .btn-glow::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.2), transparent);
+  }
+
+  .btn-glow:hover::before {
+    @apply opacity-100;
+  }
+}
